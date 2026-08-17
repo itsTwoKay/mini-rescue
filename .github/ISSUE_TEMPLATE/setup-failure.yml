@@ -1,0 +1,63 @@
+name: Device could not be set up
+description: Report a device Mini Rescue was unable to configure
+title: "[Device] "
+labels: ["device report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Reports from devices that behave
+        differently are how this tool improves.
+
+        **Before posting, check the log you are about to attach and remove
+        your Wi-Fi password if it appears anywhere.** The application never
+        writes it to the log, but please verify.
+
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step failed?
+      options:
+        - Step 1 — no device found
+        - Step 2 — no networks returned by the scan
+        - Step 3 — credentials sent but the connection failed
+        - Step 4 — device never appeared on the network
+        - The device connected, but the Google Home app still refuses it
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      placeholder: Google Home Mini (1st generation)
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Your operating system
+      placeholder: Windows 11 / macOS 14 Sonoma
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Device report
+      description: >
+        From the application: press "Add the full device report to the log",
+        then "Copy log", and paste the result here.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: >
+        Your network's band (2.4 GHz / 5 GHz / both under one name), its
+        security type, and anything else that seems relevant.

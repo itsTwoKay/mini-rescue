@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Account linking is not supported
+    url: https://github.com/OWNER/mini-rescue#what-mini-rescue-does-not-do
+    about: >
+      Mini Rescue cannot link a device to a Google account. That step requires
+      an attestation signed by Google's provisioning service. Please read this
+      section before opening an issue about it.
